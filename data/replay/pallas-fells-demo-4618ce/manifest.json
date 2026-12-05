@@ -1,0 +1,21 @@
+{
+  "id": "pallas-fells-demo-4618ce",
+  "title": "Pallas fells demo",
+  "now": "2026-12-05T21:04:27.105057+00:00",
+  "request": {
+    "route": {
+      "preset_id": "pallas-taivaskero",
+      "gpx": null,
+      "points": null,
+      "name": null
+    },
+    "start": "2026-12-06T10:00:00+02:00",
+    "pace": "average",
+    "break_min_per_hour": 10.0,
+    "night_hike": false,
+    "search_days": 5,
+    "group_note": null,
+    "use_correction": true,
+    "snapshot_id": null
+  }
+}

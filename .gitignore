@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node
+web/node_modules/
+web/dist/
+
+# Local data (re-creatable)
+data/cache.sqlite
+data/ml/
+# Large or personal replay recordings; commit chosen demo snapshots explicitly with -f
+data/replay/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env

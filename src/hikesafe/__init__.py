@@ -1,0 +1,1 @@
+"""Smart Hiking Safety System."""

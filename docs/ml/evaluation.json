@@ -1,0 +1,236 @@
+{
+  "version": "2026-12-05",
+  "features": [
+    "fc_t",
+    "fc_rh",
+    "fc_cloud",
+    "fc_precip",
+    "fc_ws",
+    "fc_wg",
+    "fc_gust_factor",
+    "fc_snow",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "lat",
+    "ele",
+    "rel_1km",
+    "rel_3km",
+    "rugged_3km",
+    "above_treeline"
+  ],
+  "terrain_range": {
+    "ele": [
+      0.0,
+      1001.0
+    ],
+    "rel_1km": [
+      -87.875,
+      317.0
+    ],
+    "rel_3km": [
+      -118.0,
+      371.875
+    ],
+    "rugged_3km": [
+      0.0,
+      459.0
+    ],
+    "lat": [
+      59.77363,
+      70.08203
+    ]
+  },
+  "stations": 60,
+  "test_start": "2025-12-01",
+  "metrics": [
+    {
+      "target": "wg",
+      "group": "all stations",
+      "variant": "raw forecast",
+      "n": 486847,
+      "mae": 1.539,
+      "bias": -0.278,
+      "rmse": 2.187,
+      "danger_events": 16567,
+      "danger_pod": 0.372,
+      "danger_far": 0.327,
+      "danger_csi": 0.315
+    },
+    {
+      "target": "wg",
+      "group": "all stations",
+      "variant": "linear correction",
+      "n": 486847,
+      "mae": 1.383,
+      "bias": -0.126,
+      "rmse": 1.909,
+      "danger_events": 16567,
+      "danger_pod": 0.463,
+      "danger_far": 0.261,
+      "danger_csi": 0.398
+    },
+    {
+      "target": "wg",
+      "group": "all stations",
+      "variant": "ML correction",
+      "n": 486847,
+      "mae": 1.302,
+      "bias": -0.093,
+      "rmse": 1.768,
+      "danger_events": 16567,
+      "danger_pod": 0.548,
+      "danger_far": 0.25,
+      "danger_csi": 0.464
+    },
+    {
+      "target": "wg",
+      "group": "fell stations",
+      "variant": "raw forecast",
+      "n": 41178,
+      "mae": 3.953,
+      "bias": -3.791,
+      "rmse": 4.814,
+      "danger_events": 7533,
+      "danger_pod": 0.123,
+      "danger_far": 0.073,
+      "danger_csi": 0.122
+    },
+    {
+      "target": "wg",
+      "group": "fell stations",
+      "variant": "linear correction",
+      "n": 41178,
+      "mae": 2.977,
+      "bias": -0.441,
+      "rmse": 3.701,
+      "danger_events": 7533,
+      "danger_pod": 0.431,
+      "danger_far": 0.295,
+      "danger_csi": 0.365
+    },
+    {
+      "target": "wg",
+      "group": "fell stations",
+      "variant": "ML correction",
+      "n": 41178,
+      "mae": 2.098,
+      "bias": -0.436,
+      "rmse": 2.834,
+      "danger_events": 7533,
+      "danger_pod": 0.546,
+      "danger_far": 0.198,
+      "danger_csi": 0.481
+    },
+    {
+      "target": "ws",
+      "group": "all stations",
+      "variant": "raw forecast",
+      "n": 487223,
+      "mae": 1.221,
+      "bias": -0.524,
+      "rmse": 1.886
+    },
+    {
+      "target": "ws",
+      "group": "all stations",
+      "variant": "linear correction",
+      "n": 487223,
+      "mae": 1.101,
+      "bias": -0.073,
+      "rmse": 1.581
+    },
+    {
+      "target": "ws",
+      "group": "all stations",
+      "variant": "ML correction",
+      "n": 487223,
+      "mae": 1.053,
+      "bias": -0.011,
+      "rmse": 1.457
+    },
+    {
+      "target": "ws",
+      "group": "fell stations",
+      "variant": "raw forecast",
+      "n": 41202,
+      "mae": 4.137,
+      "bias": -4.035,
+      "rmse": 4.912
+    },
+    {
+      "target": "ws",
+      "group": "fell stations",
+      "variant": "linear correction",
+      "n": 41202,
+      "mae": 2.848,
+      "bias": -0.3,
+      "rmse": 3.509
+    },
+    {
+      "target": "ws",
+      "group": "fell stations",
+      "variant": "ML correction",
+      "n": 41202,
+      "mae": 1.892,
+      "bias": -0.014,
+      "rmse": 2.559
+    },
+    {
+      "target": "t",
+      "group": "all stations",
+      "variant": "raw forecast",
+      "n": 500002,
+      "mae": 0.664,
+      "bias": 0.016,
+      "rmse": 1.07
+    },
+    {
+      "target": "t",
+      "group": "all stations",
+      "variant": "linear correction",
+      "n": 500002,
+      "mae": 0.628,
+      "bias": -0.028,
+      "rmse": 0.999
+    },
+    {
+      "target": "t",
+      "group": "all stations",
+      "variant": "ML correction",
+      "n": 500002,
+      "mae": 0.595,
+      "bias": 0.012,
+      "rmse": 0.944
+    },
+    {
+      "target": "t",
+      "group": "fell stations",
+      "variant": "raw forecast",
+      "n": 41359,
+      "mae": 1.217,
+      "bias": -1.054,
+      "rmse": 1.777
+    },
+    {
+      "target": "t",
+      "group": "fell stations",
+      "variant": "linear correction",
+      "n": 41359,
+      "mae": 0.91,
+      "bias": -0.06,
+      "rmse": 1.395
+    },
+    {
+      "target": "t",
+      "group": "fell stations",
+      "variant": "ML correction",
+      "n": 41359,
+      "mae": 0.693,
+      "bias": -0.187,
+      "rmse": 1.034
+    }
+  ],
+  "gust_band_coverage_test_year": 0.765
+}

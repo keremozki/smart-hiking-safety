@@ -29,10 +29,12 @@ export default function App() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [hoverKm, setHoverKm] = useState<number | null>(null)
+  const [readOnly, setReadOnly] = useState(false)
 
   useEffect(() => {
     api.presets().then((r) => setPresets(r.routes)).catch((e) => setError(String(e.message ?? e)))
     api.snapshots().then((r) => setSnapshots(r.snapshots)).catch(() => {})
+    api.health().then((h) => setReadOnly(h.read_only)).catch(() => {})
   }, [])
 
   const set = (patch: Partial<PlanState>) => {
@@ -138,6 +140,7 @@ export default function App() {
           onClearDraw={() => setDrawPoints([])}
           onSubmit={() => run(buildRequest())}
           onRecord={record}
+          readOnly={readOnly}
           busy={busy}
         />
         {error && (

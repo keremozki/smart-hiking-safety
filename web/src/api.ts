@@ -15,6 +15,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  health: () => call<{ ok: boolean; correction: string; read_only: boolean }>('/api/health'),
   presets: () => call<{ routes: Preset[]; attribution: string }>('/api/presets'),
   snapshots: () => call<{ snapshots: Snapshot[] }>('/api/snapshots'),
   analyse: (req: AnalyseRequest) =>

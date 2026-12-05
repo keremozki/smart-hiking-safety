@@ -1,0 +1,16 @@
+# Cloud Function dependencies, pinned to the versions the model was trained with.
+firebase-functions==0.7.0
+a2wsgi==1.10.11
+fastapi==0.165.2
+starlette==1.10.0
+pydantic==2.14.4
+httpx==0.29.0
+numpy==2.5.5
+gpxpy==1.6.2
+astral==3.2
+tzdata==2026.6
+python-multipart==0.0.34
+lightgbm==4.7.0
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0

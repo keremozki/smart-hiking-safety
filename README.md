@@ -44,6 +44,21 @@ result whatever the weather is that day. You can still change the start time and
 date. Record a new snapshot with "Save this plan's forecast for replay"; recordings are stored in
 `data/replay/`.
 
+## Live site and deployment
+
+Live: **https://smart-hiking-safety.web.app** (Firebase Hosting + a Python Cloud Function in
+europe-north1, Hamina). The public site is read-only: it serves the demo snapshot and live
+forecasts but does not record new snapshots.
+
+```bash
+firebase deploy --project smart-hiking-safety
+```
+
+Deploy builds the web app and copies the engine, model and demo snapshot into `functions/`
+(`scripts/build_functions.py`). The function needs `functions/venv` with
+`functions/requirements.txt` installed (Python 3.12), e.g.
+`uv venv functions/venv --python 3.12 && uv pip install -r functions/requirements.txt --python functions/venv`.
+
 ## Tests
 
 ```bash

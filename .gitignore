@@ -21,3 +21,7 @@ data/replay/
 .DS_Store
 Thumbs.db
 .env
+
+# Firebase CLI cache
+.firebase/
+firebase-debug.log

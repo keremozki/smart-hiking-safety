@@ -25,6 +25,7 @@ interface Props {
   onClearDraw: () => void
   onSubmit: () => void
   onRecord: () => void
+  readOnly: boolean
   busy: boolean
 }
 
@@ -141,7 +142,7 @@ export function PlanForm(p: Props) {
           ))}
         </select>
         {replay && <p className="hint">Recorded {new Date(replay.now).toLocaleString('en-GB', { timeZone: 'Europe/Helsinki' })}.</p>}
-        {!s.snapshotId && (
+        {!s.snapshotId && !p.readOnly && (
           <button type="button" className="ghost" onClick={p.onRecord} disabled={!canSubmit}>
             Save this plan's forecast for replay
           </button>

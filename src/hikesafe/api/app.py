@@ -30,8 +30,13 @@ from hikesafe.engine.weather.openmeteo import OpenMeteo
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = Path(os.environ.get("HIKESAFE_DATA", ROOT / "data"))
-REPLAY = DATA / "replay"
-CACHE = DATA / "cache.sqlite"
+# Each location can be overridden: on Cloud Functions only /tmp is writable, while the model
+# and demo snapshots ship read-only inside the deployed package.
+REPLAY = Path(os.environ.get("HIKESAFE_REPLAY", DATA / "replay"))
+CACHE = Path(os.environ.get("HIKESAFE_CACHE", DATA / "cache.sqlite"))
+MODELS = Path(os.environ.get("HIKESAFE_MODELS", DATA / "models"))
+# Public deployments: no recording of new snapshots (protects disk and the shared weather quota).
+READ_ONLY = os.environ.get("HIKESAFE_READ_ONLY") == "1"
 WEB_DIST = ROOT / "web" / "dist"
 
 app = FastAPI(title="Smart Hiking Safety System", version="0.1.0")
@@ -43,7 +48,7 @@ app.add_middleware(
 )
 
 _live = OpenMeteo(Fetcher("live", cache_path=CACHE))
-_corrector = load_corrector(DATA / "models")
+_corrector = load_corrector(MODELS)
 
 
 # --- request models ------------------------------------------------------------------------------
@@ -137,7 +142,7 @@ def _run(body: AnalyseIn, om: OpenMeteo, now: dt.datetime | None) -> dict:
 # --- routes ----------------------------------------------------------------------------------------
 @app.get("/api/health")
 def health() -> dict:
-    return {"ok": True, "correction": _corrector.info.name}
+    return {"ok": True, "correction": _corrector.info.name, "read_only": READ_ONLY}
 
 
 @app.get("/api/presets")
@@ -184,6 +189,8 @@ def snapshots() -> dict:
 @app.post("/api/snapshots")
 def record_snapshot(body: SnapshotIn) -> dict:
     """Run a live analysis and save every response, so it can be replayed offline later."""
+    if READ_ONLY:
+        raise HTTPException(403, "Saving new demo data is turned off on the public site.")
     slug = re.sub(r"[^a-z0-9]+", "-", body.title.lower()).strip("-")[:40] or "snapshot"
     snap_id = f"{slug}-{uuid.uuid4().hex[:6]}"
     d = REPLAY / snap_id

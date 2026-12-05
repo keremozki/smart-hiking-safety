@@ -1,0 +1,6 @@
+# Copied in by scripts/build_functions.py before each deploy
+hikesafe/
+models/
+replay/
+venv/
+__pycache__/
